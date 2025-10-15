@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Support Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>AI Customer Support</h1>
+            <div class="header-info">
+                <span class="status-indicator" id="statusIndicator"></span>
+                <span class="status-text" id="statusText">Connected</span>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hello! I'm your AI assistant. How can I help you today?</p>
+                        <span class="message-time"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </main>
+
+        <footer class="chat-input-container">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    class="message-input" 
+                    placeholder="Type your message here..."
+                    maxlength="1000"
+                >
+                <button id="sendButton" class="send-button" aria-label="Send message">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="input-actions">
+                <button id="clearButton" class="action-button" title="Clear conversation">Clear</button>
+                <button id="escalateButton" class="action-button escalate" title="Talk to human agent">Talk to Agent</button>
+                <button id="newSessionButton" class="action-button" title="Start new session">New Session</button>
+            </div>
+        </footer>
+
+        <!-- Escalation Modal -->
+        <div class="modal" id="escalationModal">
+            <div class="modal-content">
+                <h2>Request Human Support</h2>
+                <p>Please provide a reason for escalation:</p>
+                <textarea 
+                    id="escalationReason" 
+                    placeholder="Describe why you need human assistance..."
+                    maxlength="500"
+                ></textarea>
+                <div class="modal-priority">
+                    <label>Priority:</label>
+                    <select id="escalationPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-button cancel" id="cancelEscalation">Cancel</button>
+                    <button class="modal-button confirm" id="confirmEscalation">Request Agent</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>
